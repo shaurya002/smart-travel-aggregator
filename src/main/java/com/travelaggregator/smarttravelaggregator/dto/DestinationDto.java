@@ -7,5 +7,5 @@ public record DestinationDto(
         double latitude,
         double longitude,
         String timezone,
-        long population
+        Long population
 ) { }
