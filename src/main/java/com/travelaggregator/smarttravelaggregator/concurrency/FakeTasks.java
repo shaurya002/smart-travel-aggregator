@@ -1,8 +1,8 @@
 package com.travelaggregator.smarttravelaggregator.concurrency;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
-
 final class FakeTasks {
 
     private FakeTasks() {
@@ -24,6 +24,19 @@ final class FakeTasks {
             throw new IllegalStateException(e);
         }
     }
+
+    /** Pretends to be a provider that fails after a short delay. */
+    static <T> CompletableFuture<T> failing(String msg, Executor executor) {
+        return CompletableFuture.supplyAsync(()->{
+            sleep(100);
+            throw new IllegalStateException(msg);
+        }, executor);
+    }
+
+   static Throwable unwrap(Throwable ex){
+        return (ex instanceof CompletionException && ex.getCause() != null)
+                ? ex.getCause():ex;
+   }
 
 
 }
